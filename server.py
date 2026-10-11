@@ -1,4 +1,4 @@
-"""夏日轻盈计划 · 本地服务
+"""轻衡 LightBalance · 本地服务
 
 托管静态网页，并把 /api/chat 转发给 DeepSeek（API Key 只保存在服务端）。
 只用 Python 标准库，无需安装依赖：
@@ -69,7 +69,7 @@ def rate_limited(ip: str) -> bool:
 
 def system_prompt(profile: dict | None) -> str:
     prompt = (
-        "你是「夏日轻盈计划」网站的 AI 饮食助手，专注于科学减脂饮食。"
+        "你是「轻衡 LightBalance」网站的 AI 饮食助手（轻衡助手），专注于科学减脂饮食。"
         "回答用简体中文，简洁实用，多给具体的食物、份量和热量估算；"
         "不推荐极端节食、催吐、药物或保健品。"
         "遇到孕期哺乳期、青少年、慢性病或进食障碍等情况，提醒用户咨询医生或注册营养师。"
@@ -193,5 +193,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     status = f"已读取 API Key（{BASE_URL} · 模型 {MODEL}）" if API_KEY else "未找到 DEEPSEEK_API_KEY，AI 对话会提示未配置"
-    print(f"夏日轻盈计划已启动：http://{HOST}:{PORT}/  ·  {status}")
+    print(f"轻衡 LightBalance 已启动：http://{HOST}:{PORT}/  ·  {status}")
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

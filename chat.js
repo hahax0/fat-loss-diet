@@ -25,7 +25,7 @@
     const p = profile();
     return p
       ? "已带上你的目标：" + p.targetKcal + " 千卡 · 蛋白质 " + p.proteinG + " g"
-      : "DeepSeek · 通用饮食问答";
+      : "轻衡助手 · 通用饮食问答";
   }
 
   function scrollToEnd() {
@@ -48,9 +48,9 @@
     addMessage(
       "assistant",
       p
-        ? "你好！我是夏日轻盈的饮食助手。我看到你的每日目标是 " + p.targetKcal + " 千卡，蛋白质 " +
+        ? "你好！我是轻衡助手。秤盘上你的每日目标是 " + p.targetKcal + " 千卡，蛋白质 " +
           p.proteinG + " g、碳水 " + p.carbG + " g、脂肪 " + p.fatG + " g。想问什么都可以，比如怎么搭配三餐、外卖怎么点。"
-        : "你好！我是夏日轻盈的饮食助手，减脂饮食相关的问题都可以问我。"
+        : "你好！我是轻衡助手，减脂饮食相关的问题都可以问我。"
     );
   }
 
