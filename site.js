@@ -45,11 +45,13 @@
       card.setAttribute("aria-pressed", String(on));
       if (back) back.setAttribute("aria-hidden", String(!on));
     };
-    card.addEventListener("click", () => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("label, input, button, a")) return;
       setFlipped(!card.classList.contains("is-flipped"));
     });
     card.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("label, input, button, a")) return;
       e.preventDefault();
       setFlipped(!card.classList.contains("is-flipped"));
     });

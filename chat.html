@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="轻衡 AI 助手：按你的热量目标，问三餐搭配、外卖怎么点、晚上饿了吃什么。" />
+<title>轻衡 LightBalance · 问问 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="chat" class="page-chat">
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>轻衡 LightBalance</span><span>问问 AI</span><span>带着你的秤盘读数回答</span><span>仅供参考，不是医嘱</span>
+    <span>轻衡 LightBalance</span><span>问问 AI</span><span>带着你的秤盘读数回答</span><span>仅供参考，不是医嘱</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-label">菜单</span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <span class="nav__highlight" id="navHighlight" aria-hidden="true"></span>
+      <a href="index.html" data-nav="calc">热量计算</a>
+      <a href="principles.html" data-nav="principles">执行原则</a>
+      <a href="foods.html" data-nav="foods">食材清单</a>
+      <a href="menu.html" data-nav="menu">一日餐单</a>
+      <a href="faq.html" data-nav="faq">常见误区</a>
+    </nav>
+    <a class="nav__cta" href="index.html#calc">开始称量</a>
+  </div>
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <nav class="nav-drawer__links" aria-label="页面导航">
+      <a href="index.html">热量计算</a>
+      <a href="principles.html">执行原则</a>
+      <a href="foods.html">食材清单</a>
+      <a href="menu.html">一日餐单</a>
+      <a href="faq.html">常见误区</a>
+    </nav>
+    <a class="nav-drawer__cta" href="index.html#calc">开始称量</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero page-hero--lavender">
+    <div class="wrap">
+      <div class="kicker">助手</div>
+      <h1>问问 AI</h1>
+      <p>减脂饮食相关都可以问。若你在热量计算页称过目标，对话会带上你的千卡与蛋白质读数。</p>
+    </div>
+  </section>
+
+  <section class="block chat-page">
+    <div class="wrap">
+      <section class="chat chat--page" id="chatPanel" role="region" aria-label="AI 饮食助手">
+        <header class="chat__head">
+          <span class="icon-tile chat__avatar">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v3M7 7h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" /><path d="M9 12.5h.01M15 12.5h.01M9.5 16h5" /></svg>
+          </span>
+          <div class="chat__title">
+            <b>轻衡助手</b>
+            <small id="chatContext">正在读取你的秤盘读数</small>
+          </div>
+        </header>
+
+        <div class="chat__log" id="chatLog" aria-live="polite"></div>
+
+        <div class="chat__chips" id="chatChips">
+          <button type="button">按我的热量，帮我排一天三餐</button>
+          <button type="button">晚上饿了可以吃什么？</button>
+          <button type="button">外卖怎么点比较不容易超标？</button>
+        </div>
+
+        <form class="chat__form" id="chatForm">
+          <textarea id="chatInput" rows="1" maxlength="500" placeholder="问点什么，Enter 发送，Shift+Enter 换行" aria-label="输入问题"></textarea>
+          <button class="chat__send" id="chatSend" type="submit" aria-label="发送">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+          </button>
+        </form>
+        <p class="chat__note">AI 回答仅供参考，不构成医疗建议</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer__mark" aria-hidden="true">轻衡</div>
+  <div class="wrap footer__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <p>AI 回答仅供参考，不构成医疗建议。孕期哺乳期或有基础疾病者请咨询专业人士。</p>
+  </div>
+</footer>
+
+<script>
+  try {
+    const plan = JSON.parse(localStorage.getItem("lightbalance-plan") || "null");
+    if (plan && Number.isFinite(plan.targetKcal)) window.dietPlan = plan;
+  } catch (_) {}
+</script>
+<script src="site.js"></script>
+<script src="nav.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

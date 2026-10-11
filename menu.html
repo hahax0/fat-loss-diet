@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -33,7 +33,6 @@
       <a href="principles.html" data-nav="principles">执行原则</a>
       <a href="foods.html" data-nav="foods">食材清单</a>
       <a href="menu.html" data-nav="menu">一日餐单</a>
-      <a href="train.html" data-nav="train">训练计划</a>
       <a href="faq.html" data-nav="faq">常见误区</a>
     </nav>
     <a class="nav__cta" href="index.html#calc">开始称量</a>
@@ -44,7 +43,6 @@
       <a href="principles.html">执行原则</a>
       <a href="foods.html">食材清单</a>
       <a href="menu.html">一日餐单</a>
-      <a href="train.html">训练计划</a>
       <a href="faq.html">常见误区</a>
     </nav>
     <a class="nav-drawer__cta" href="index.html#calc">开始称量</a>
@@ -56,7 +54,7 @@
     <div class="wrap">
       <div class="kicker">餐单</div>
       <h1>三档热量的一日餐单</h1>
-      <p>按目标热量挑最接近的一档。正面是小票清单，点一下翻面看成菜示意；再点一次翻回来。</p>
+      <p>按目标热量挑最接近的一档。可按你的称量结果自动缩放份量；正面是小票，点一下翻面看成菜。</p>
       <p class="page-hero__hint" id="menuHint">还没称过热量？先去 <a href="index.html#calc">热量计算</a>，回来会标出最接近你的一档。</p>
     </div>
   </section>
@@ -360,7 +358,7 @@
       });
       const hint = document.getElementById("menuHint");
       if (hint) {
-        hint.innerHTML = "根据你上次称量的 <b>" + target + " 千卡</b>，已标出最接近的一档。";
+        hint.innerHTML = "根据你上次称量的 <b>" + target + " 千卡</b>，已标出最接近的一档，并可自动缩放份量。";
       }
     }
 
@@ -380,5 +378,6 @@
     }
   })();
 </script>
+<script src="menu-scale.js"></script>
 </body>
 </html>

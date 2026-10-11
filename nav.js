@@ -30,7 +30,8 @@
     navRoot.insertAdjacentHTML(
       "beforeend",
       `
-  <div class="mega" id="calcMega">
+  <div class="mega mega--calc" id="calcMega" style="--mega-photo:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&amp;fit=crop&amp;w=1600&amp;h=600&amp;q=70')">
+    <div class="mega__photo" aria-hidden="true"></div>
     <div class="wrap mega__inner">
       <div class="mega__col">
         <h5 class="mega__title">填写数据</h5>
@@ -69,7 +70,8 @@
     </div>
   </div>
 
-  <div class="mega" id="principlesMega">
+  <div class="mega mega--principles" id="principlesMega" style="--mega-photo:url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1600&amp;h=600&amp;q=70')">
+    <div class="mega__photo" aria-hidden="true"></div>
     <div class="wrap mega__inner">
       <div class="mega__col">
         <h5 class="mega__title">控制总量</h5>
@@ -108,7 +110,8 @@
     </div>
   </div>
 
-  <div class="mega" id="foodsMega">
+  <div class="mega mega--foods" id="foodsMega" style="--mega-photo:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1600&amp;h=600&amp;q=70')">
+    <div class="mega__photo" aria-hidden="true"></div>
     <div class="wrap mega__inner">
       <div class="mega__col">
         <h5 class="mega__title">要多吃</h5>
@@ -143,7 +146,8 @@
     </div>
   </div>
 
-  <div class="mega" id="menuMega">
+  <div class="mega mega--menu" id="menuMega" style="--mega-photo:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=1600&amp;h=600&amp;q=70')">
+    <div class="mega__photo" aria-hidden="true"></div>
     <div class="wrap mega__inner">
       <div class="mega__col" data-kcal="1400">
         <h5 class="mega__title">约 1400 千卡 <span class="mega__badge">最接近你</span></h5>
@@ -182,7 +186,8 @@
     </div>
   </div>
 
-  <div class="mega" id="faqMega">
+  <div class="mega mega--faq" id="faqMega" style="--mega-photo:url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&amp;fit=crop&amp;w=1600&amp;h=600&amp;q=70')">
+    <div class="mega__photo" aria-hidden="true"></div>
     <div class="wrap mega__inner">
       <div class="mega__col">
         <h5 class="mega__title">吃什么</h5>
@@ -222,6 +227,95 @@
   </div>
 `
     );
+  }
+
+  // ---------- 页脚氛围底图（按当前页换图） ----------
+  const footerPhotos = {
+    calc: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&h=700&q=70",
+    principles: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&h=700&q=70",
+    foods: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&h=700&q=70",
+    menu: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1600&h=700&q=70",
+    faq: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1600&h=700&q=70",
+    train: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&h=700&q=70",
+    log: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&h=700&q=70",
+    chat: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&h=700&q=70",
+  };
+  document.querySelectorAll("footer").forEach((footer) => {
+    if (footer.querySelector(".footer__bg")) return;
+    const page = document.body.dataset.page || "calc";
+    const url = footerPhotos[page] || footerPhotos.calc;
+    const bg = document.createElement("div");
+    bg.className = "footer__bg";
+    bg.setAttribute("aria-hidden", "true");
+    bg.style.setProperty("--footer-photo", "url('" + url + "')");
+    footer.prepend(bg);
+  });
+
+  // ---------- 底部浮动快捷菜单 ----------
+  if (!document.getElementById("appDock")) {
+    const dock = document.createElement("nav");
+    dock.className = "dock";
+    dock.id = "appDock";
+    dock.setAttribute("aria-label", "快捷菜单");
+    dock.innerHTML =
+      '<div class="dock__bar">' +
+      '<a class="dock__item" data-dock="train" href="train.html">' +
+      '<span class="dock__label">训练计划</span>' +
+      '<span class="dock__icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6.5 9.5v5M17.5 9.5v5M4 11v2M20 11v2M8 12h8M8.5 9.5h-2a1.5 1.5 0 0 0 0 3h2M15.5 9.5h2a1.5 1.5 0 0 1 0 3h-2"/></svg></span>' +
+      '<span class="dock__dot" aria-hidden="true"></span></a>' +
+      '<a class="dock__item" data-dock="chat" href="chat.html">' +
+      '<span class="dock__label">问问 AI</span>' +
+      '<span class="dock__icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>' +
+      '<span class="dock__dot" aria-hidden="true"></span></a>' +
+      '<a class="dock__item" data-dock="log" href="log.html">' +
+      '<span class="dock__label">今日简记</span>' +
+      '<span class="dock__icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3h8v18H8z"/><path d="M8 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h2M16 3h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-2"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></span>' +
+      '<span class="dock__dot" aria-hidden="true"></span></a>' +
+      "</div>";
+    document.body.appendChild(dock);
+    document.body.classList.add("has-dock");
+
+    const items = Array.from(dock.querySelectorAll(".dock__item"));
+    const reduceDockMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function setDockScales(hotIndex) {
+      items.forEach((item, i) => {
+        let scale = 1;
+        if (hotIndex >= 0 && !reduceDockMotion.matches) {
+          const dist = Math.abs(i - hotIndex);
+          if (dist === 0) scale = 1.55;
+          else if (dist === 1) scale = 1.22;
+        }
+        item.style.setProperty("--dock-scale", String(scale));
+        item.classList.toggle("is-hot", i === hotIndex);
+      });
+    }
+
+    function syncDockActive() {
+      const page = document.body.dataset.page;
+      items.forEach((item) => {
+        const on = item.dataset.dock === page;
+        item.classList.toggle("is-active", on);
+        item.setAttribute("aria-current", on ? "page" : "false");
+      });
+    }
+
+    dock.addEventListener("pointermove", (e) => {
+      const item = e.target.closest(".dock__item");
+      if (!item || !dock.contains(item)) return;
+      setDockScales(items.indexOf(item));
+    });
+    dock.addEventListener("pointerleave", () => setDockScales(-1));
+    dock.addEventListener("focusin", (e) => {
+      const item = e.target.closest(".dock__item");
+      if (item) setDockScales(items.indexOf(item));
+    });
+    dock.addEventListener("focusout", (e) => {
+      if (!dock.contains(e.relatedTarget)) setDockScales(-1);
+    });
+
+    syncDockActive();
+    setDockScales(-1);
   }
 
   // ---------- 当前页高亮 + 下拉交互 ----------

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -32,7 +32,6 @@
       <a href="principles.html" data-nav="principles">执行原则</a>
       <a href="foods.html" data-nav="foods">食材清单</a>
       <a href="menu.html" data-nav="menu">一日餐单</a>
-      <a href="train.html" data-nav="train">训练计划</a>
       <a href="faq.html" data-nav="faq">常见误区</a>
     </nav>
     <a class="nav__cta" href="#calc">开始称量</a>
@@ -43,7 +42,6 @@
       <a href="principles.html">执行原则</a>
       <a href="foods.html">食材清单</a>
       <a href="menu.html">一日餐单</a>
-      <a href="train.html">训练计划</a>
       <a href="faq.html">常见误区</a>
     </nav>
     <a class="nav-drawer__cta" href="#calc">开始称量</a>
@@ -94,8 +92,6 @@
           <a class="btn btn--primary" href="#calc">称一下我的每日目标</a>
           <p class="hero__secondary">
             <a href="menu.html">看餐单示例</a>
-            <span aria-hidden="true">/</span>
-            <a href="train.html">训练计划</a>
           </p>
         </div>
       </div>
@@ -203,11 +199,17 @@
             <span aria-hidden="true">·</span>
             <a href="foods.html">去采购清单</a>
             <span aria-hidden="true">·</span>
-            <a href="principles.html">先看执行原则</a>
+            <a href="log.html">记今日体重</a>
           </p>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap page-next">
+    <a class="btn btn--primary" href="log.html">去今日简记</a>
+    <a class="btn btn--ghost" href="chat.html">问问 AI</a>
+    <a class="btn btn--ghost" href="train.html">训练计划</a>
   </section>
 </main>
 
@@ -221,42 +223,6 @@
     </p>
   </div>
 </footer>
-
-<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel">
-  <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" /></svg>
-  <span>问问 AI</span>
-</button>
-
-<section class="chat" id="chatPanel" role="dialog" aria-label="AI 饮食助手" hidden>
-  <header class="chat__head">
-    <span class="icon-tile chat__avatar">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v3M7 7h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" /><path d="M9 12.5h.01M15 12.5h.01M9.5 16h5" /></svg>
-    </span>
-    <div class="chat__title">
-      <b>轻衡助手</b>
-      <small id="chatContext">正在读取你的秤盘读数</small>
-    </div>
-    <button class="chat__close" id="chatClose" type="button" aria-label="关闭对话">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
-    </button>
-  </header>
-
-  <div class="chat__log" id="chatLog" aria-live="polite"></div>
-
-  <div class="chat__chips" id="chatChips">
-    <button type="button">按我的热量，帮我排一天三餐</button>
-    <button type="button">晚上饿了可以吃什么？</button>
-    <button type="button">外卖怎么点比较不容易超标？</button>
-  </div>
-
-  <form class="chat__form" id="chatForm">
-    <textarea id="chatInput" rows="1" maxlength="500" placeholder="问点什么，Enter 发送，Shift+Enter 换行" aria-label="输入问题"></textarea>
-    <button class="chat__send" id="chatSend" type="submit" aria-label="发送">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
-    </button>
-  </form>
-  <p class="chat__note">AI 回答仅供参考，不构成医疗建议</p>
-</section>
 
 <script>
   const form = document.getElementById("calcForm");
@@ -349,6 +315,5 @@
 </script>
 <script src="site.js"></script>
 <script src="nav.js"></script>
-<script src="chat.js"></script>
 </body>
 </html>

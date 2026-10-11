@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="轻衡今日简记：记录晨体重与估算摄入，查看近 14 天趋势。" />
+<title>轻衡 LightBalance · 今日简记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="log">
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>轻衡 LightBalance</span><span>每天一笔就够</span><span>晨体重 · 估算摄入</span><span>看趋势，不纠结单日</span><span>数据只在本机</span>
+    <span>轻衡 LightBalance</span><span>每天一笔就够</span><span>晨体重 · 估算摄入</span><span>看趋势，不纠结单日</span><span>数据只在本机</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-label">菜单</span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <span class="nav__highlight" id="navHighlight" aria-hidden="true"></span>
+      <a href="index.html" data-nav="calc">热量计算</a>
+      <a href="principles.html" data-nav="principles">执行原则</a>
+      <a href="foods.html" data-nav="foods">食材清单</a>
+      <a href="menu.html" data-nav="menu">一日餐单</a>
+      <a href="faq.html" data-nav="faq">常见误区</a>
+    </nav>
+    <a class="nav__cta" href="index.html#calc">开始称量</a>
+  </div>
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <nav class="nav-drawer__links" aria-label="页面导航">
+      <a href="index.html">热量计算</a>
+      <a href="principles.html">执行原则</a>
+      <a href="foods.html">食材清单</a>
+      <a href="menu.html">一日餐单</a>
+      <a href="faq.html">常见误区</a>
+    </nav>
+    <a class="nav-drawer__cta" href="index.html#calc">开始称量</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero page-hero--sky">
+    <div class="wrap">
+      <div class="kicker">复盘</div>
+      <h1>今日简记</h1>
+      <p>不用完整食物库。每天记一笔晨体重和估算摄入，右边看近 14 天趋势。可在餐单页一键「记为今日摄入」。</p>
+    </div>
+  </section>
+
+  <section class="block reveal" id="dailyLog">
+    <div class="wrap">
+      <div class="log-grid">
+        <div class="log-form">
+          <div class="field">
+            <label for="logDate">日期</label>
+            <input type="date" id="logDate" />
+          </div>
+          <div class="field__row">
+            <label class="field__unit" for="logWeight"><span>晨体重</span><input type="number" id="logWeight" min="35" max="200" step="0.1" placeholder="61.5" /><em>kg</em></label>
+            <label class="field__unit" for="logIntake"><span>估算摄入</span><input type="number" id="logIntake" min="0" max="6000" step="1" placeholder="1485" /><em>kcal</em></label>
+          </div>
+          <div class="log-form__actions">
+            <button type="button" class="btn btn--primary" id="logSave">保存今天</button>
+            <button type="button" class="btn btn--ghost" id="logFillMenu">填入餐单合计</button>
+          </div>
+          <p class="log-note" id="logNote">数据只保存在本机浏览器。</p>
+        </div>
+        <div class="log-chart" id="logChart" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap page-next">
+    <a class="btn btn--primary" href="menu.html">去一日餐单</a>
+    <a class="btn btn--ghost" href="index.html#calc">回热量计算</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer__mark" aria-hidden="true">轻衡</div>
+  <div class="wrap footer__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <p>本页为习惯记录工具，不构成医疗建议。数据仅保存在本机浏览器。</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="nav.js"></script>
+<script src="log.js"></script>
+</body>
+</html>

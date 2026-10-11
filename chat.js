@@ -3,8 +3,8 @@
   // 后端负责加系统提示词和 API Key，并把 DeepSeek 的 SSE 流原样转发回来
   const ENDPOINT = "/api/chat";
   const MAX_HISTORY = 12;
+  const pageMode = document.body.dataset.page === "chat";
 
-  const fab = document.getElementById("chatFab");
   const panel = document.getElementById("chatPanel");
   const log = document.getElementById("chatLog");
   const form = document.getElementById("chatForm");
@@ -12,14 +12,27 @@
   const sendBtn = document.getElementById("chatSend");
   const chips = document.getElementById("chatChips");
   const contextEl = document.getElementById("chatContext");
+  const fab = document.getElementById("chatFab");
   const closeBtn = document.getElementById("chatClose");
+  if (!panel || !log || !form || !input || !sendBtn || !chips || !contextEl) return;
+  if (!pageMode && (!fab || !closeBtn)) return;
 
   const history = [];
   let busy = false;
   let greeted = false;
   let controller = null;
 
-  const profile = () => window.dietPlan || null;
+  const profile = () => {
+    if (window.dietPlan) return window.dietPlan;
+    try {
+      const plan = JSON.parse(localStorage.getItem("lightbalance-plan") || "null");
+      if (plan && Number.isFinite(plan.targetKcal)) {
+        window.dietPlan = plan;
+        return plan;
+      }
+    } catch (_) {}
+    return null;
+  };
 
   function contextLine() {
     const p = profile();
@@ -55,6 +68,7 @@
   }
 
   function setOpen(open) {
+    if (pageMode) return;
     fab.setAttribute("aria-expanded", String(open));
     fab.classList.toggle("is-hidden", open);
     if (open) {
@@ -71,6 +85,8 @@
       fab.focus();
     }
   }
+
+  window.openLightChat = setOpen;
 
   function setBusy(state) {
     busy = state;
@@ -180,11 +196,11 @@
     input.style.height = Math.min(input.scrollHeight, 120) + "px";
   }
 
-  fab.addEventListener("click", () => setOpen(true));
-  closeBtn.addEventListener("click", () => setOpen(false));
+  if (fab) fab.addEventListener("click", () => setOpen(true));
+  if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
 
   panel.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    if (e.key === "Escape" && !pageMode) {
       controller?.abort();
       setOpen(false);
     }
@@ -207,4 +223,11 @@
     const chip = e.target.closest("button");
     if (chip) send(chip.textContent);
   });
+
+  if (pageMode) {
+    panel.hidden = false;
+    panel.classList.add("is-open");
+    contextEl.textContent = contextLine();
+    greet();
+  }
 })();
