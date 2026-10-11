@@ -1,0 +1,3 @@
+human-muscles-light.glb
+Source: https://grab3d.com/models/anatomy/human-muscles/
+License: CC0 1.0 (public domain) — free for personal and commercial use, no attribution required.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="轻衡训练计划：按胸、腿、手臂、背、腰打卡涂格，右侧人体模型同步高亮。" />
+<title>轻衡 LightBalance · 训练计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="train.css" />
+</head>
+<body class="train-page" data-page="train">
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>轻衡 LightBalance</span><span>练一天，涂一格</span><span>胸 · 腿 · 手臂 · 背 · 腰</span><span>涂满八格，一个小周期</span><span>右边身体会跟着亮</span>
+    <span>轻衡 LightBalance</span><span>练一天，涂一格</span><span>胸 · 腿 · 手臂 · 背 · 腰</span><span>涂满八格，一个小周期</span><span>右边身体会跟着亮</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-label">菜单</span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <span class="nav__highlight" id="navHighlight" aria-hidden="true"></span>
+      <a href="index.html" data-nav="calc">热量计算</a>
+      <a href="principles.html" data-nav="principles">执行原则</a>
+      <a href="foods.html" data-nav="foods">食材清单</a>
+      <a href="menu.html" data-nav="menu">一日餐单</a>
+      <a href="train.html" data-nav="train">训练计划</a>
+      <a href="faq.html" data-nav="faq">常见误区</a>
+    </nav>
+    <a class="nav__cta" href="index.html#calc">回饮食页</a>
+  </div>
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <nav class="nav-drawer__links" aria-label="页面导航">
+      <a href="index.html">热量计算</a>
+      <a href="principles.html">执行原则</a>
+      <a href="foods.html">食材清单</a>
+      <a href="menu.html">一日餐单</a>
+      <a href="train.html">训练计划</a>
+      <a href="faq.html">常见误区</a>
+    </nav>
+    <a class="nav-drawer__cta" href="index.html#calc">回饮食页</a>
+  </div>
+</header>
+
+<main>
+  <section class="train-hero">
+    <div class="wrap train-hero__inner">
+      <div>
+        <p class="train-hero__brand">训练计划</p>
+        <h1>练一天<br />涂一格</h1>
+        <p class="train-hero__lead">
+          左边按部位打卡：胸、腿、手臂、背、腰。每练完一次就涂一格，八格凑一个小周期。
+          右边人体贴纸会跟着亮——练哪块，哪块就亮起来。
+        </p>
+      </div>
+      <div class="train-hero__stats" aria-live="polite">
+        <div class="train-stat">
+          <b id="totalFilled">0</b>
+          <span>已涂格子</span>
+        </div>
+        <div class="train-stat">
+          <b id="cycleProgress">0/8</b>
+          <span>本周期进度</span>
+        </div>
+        <div class="train-stat">
+          <b id="activePart">—</b>
+          <span>当前部位</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="train-stage wrap">
+    <div class="train-board" id="trainBoard" aria-label="部位打卡">
+      <!-- 由 train.js 渲染 -->
+    </div>
+
+    <aside class="train-figure" aria-label="3D 人体模型">
+      <div class="train-figure__frame">
+        <span class="train-figure__sticker" aria-hidden="true">3D</span>
+        <div class="gender-switch" id="genderSwitch" role="group" aria-label="选择模型性别">
+          <button type="button" data-gender="male" aria-pressed="true">男模</button>
+          <button type="button" data-gender="female" aria-pressed="false">女模</button>
+        </div>
+        <div class="body-mount" id="bodyMount" role="img" aria-label="3D 解剖人体模型，由左侧打卡驱动高亮，可拖拽旋转查看"></div>
+        <p class="train-figure__hint" id="figureHint">在左侧点部位或涂格子，右侧模型会跟着高亮</p>
+      </div>
+      <ul class="train-legend" id="trainLegend"></ul>
+    </aside>
+  </section>
+
+  <section class="wrap train-note">
+    <p>
+      建议同一部位两次训练间隔至少 48 小时。格子进度保存在本机浏览器，清缓存会丢失。
+      本页为习惯打卡工具，不构成医疗或运动处方建议。
+    </p>
+    <button type="button" class="btn btn--ghost" id="resetTrain">清空本周期</button>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer__mark" aria-hidden="true">轻衡</div>
+  <div class="wrap footer__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <p>训练打卡与饮食规划一起用：吃够蛋白，练有记录，缺口刚好。</p>
+  </div>
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script src="nav.js"></script>
+<script type="module" src="train.js"></script>
+</body>
+</html>

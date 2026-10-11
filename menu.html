@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="轻衡一日餐单：约 1400 / 1600 / 1900 千卡三档示例，按目标热量挑选最接近的一档。" />
+<title>轻衡 LightBalance · 一日餐单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="menu" class="page-menu">
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>轻衡 LightBalance</span><span>三档热量餐单</span><span>点卡片翻面看成菜</span><span>同类食材可等量替换</span>
+    <span>轻衡 LightBalance</span><span>三档热量餐单</span><span>点卡片翻面看成菜</span><span>同类食材可等量替换</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-label">菜单</span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <span class="nav__highlight" id="navHighlight" aria-hidden="true"></span>
+      <a href="index.html" data-nav="calc">热量计算</a>
+      <a href="principles.html" data-nav="principles">执行原则</a>
+      <a href="foods.html" data-nav="foods">食材清单</a>
+      <a href="menu.html" data-nav="menu">一日餐单</a>
+      <a href="train.html" data-nav="train">训练计划</a>
+      <a href="faq.html" data-nav="faq">常见误区</a>
+    </nav>
+    <a class="nav__cta" href="index.html#calc">开始称量</a>
+  </div>
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <nav class="nav-drawer__links" aria-label="页面导航">
+      <a href="index.html">热量计算</a>
+      <a href="principles.html">执行原则</a>
+      <a href="foods.html">食材清单</a>
+      <a href="menu.html">一日餐单</a>
+      <a href="train.html">训练计划</a>
+      <a href="faq.html">常见误区</a>
+    </nav>
+    <a class="nav-drawer__cta" href="index.html#calc">开始称量</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker">餐单</div>
+      <h1>三档热量的一日餐单</h1>
+      <p>按目标热量挑最接近的一档。正面是小票清单，点一下翻面看成菜示意；再点一次翻回来。</p>
+      <p class="page-hero__hint" id="menuHint">还没称过热量？先去 <a href="index.html#calc">热量计算</a>，回来会标出最接近你的一档。</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="wrap">
+      <div class="tabs" role="tablist" data-tabs="menu">
+        <button class="tab" role="tab" aria-selected="true" data-panel="m1" data-kcal="1400"><span class="tab__text">约 1400 千卡</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="m2" data-kcal="1600"><span class="tab__text">约 1600 千卡</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="m3" data-kcal="1900"><span class="tab__text">约 1900 千卡</span></button>
+      </div>
+
+      <div class="panel" id="m1" role="tabpanel">
+        <div class="meal-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">07:30 早餐</div>
+                <h3>燕麦蛋碗</h3>
+                <ul>
+                  <li><span class="meal__item">燕麦片 40 g</span><span class="meal__dots" aria-hidden="true"></span><span>152</span></li>
+                  <li><span class="meal__item">脱脂牛奶 200 ml</span><span class="meal__dots" aria-hidden="true"></span><span>68</span></li>
+                  <li><span class="meal__item">水煮蛋 1 个</span><span class="meal__dots" aria-hidden="true"></span><span>72</span></li>
+                  <li><span class="meal__item">蓝莓 80 g</span><span class="meal__dots" aria-hidden="true"></span><span>46</span></li>
+                </ul>
+                <div class="meal__total">合计<em>338 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="燕麦蛋碗示意" />
+                <span class="flip__back-label">燕麦蛋碗</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">12:30 午餐</div>
+                <h3>鸡胸糙米碗</h3>
+                <ul>
+                  <li><span class="meal__item">鸡胸肉 120 g</span><span class="meal__dots" aria-hidden="true"></span><span>160</span></li>
+                  <li><span class="meal__item">糙米饭 120 g</span><span class="meal__dots" aria-hidden="true"></span><span>135</span></li>
+                  <li><span class="meal__item">西兰花 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>51</span></li>
+                  <li><span class="meal__item">橄榄油 5 g</span><span class="meal__dots" aria-hidden="true"></span><span>45</span></li>
+                </ul>
+                <div class="meal__total">合计<em>391 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="鸡胸糙米碗示意" />
+                <span class="flip__back-label">鸡胸糙米碗</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">16:00 加餐</div>
+                <h3>酸奶坚果</h3>
+                <ul>
+                  <li><span class="meal__item">无糖希腊酸奶 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>89</span></li>
+                  <li><span class="meal__item">原味杏仁 10 g</span><span class="meal__dots" aria-hidden="true"></span><span>58</span></li>
+                  <li><span class="meal__item">苹果 半个</span><span class="meal__dots" aria-hidden="true"></span><span>50</span></li>
+                </ul>
+                <div class="meal__total">合计<em>197 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="酸奶坚果示意" />
+                <span class="flip__back-label">酸奶坚果</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">19:00 晚餐</div>
+                <h3>清蒸鱼配蔬菜</h3>
+                <ul>
+                  <li><span class="meal__item">巴沙鱼 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>131</span></li>
+                  <li><span class="meal__item">蒸红薯 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>129</span></li>
+                  <li><span class="meal__item">凉拌菌菇黄瓜 200 g</span><span class="meal__dots" aria-hidden="true"></span><span>60</span></li>
+                  <li><span class="meal__item">香油 3 g</span><span class="meal__dots" aria-hidden="true"></span><span>27</span></li>
+                </ul>
+                <div class="meal__total">合计<em>347 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="清蒸鱼配蔬菜示意" />
+                <span class="flip__back-label">清蒸鱼配蔬菜</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="m2" role="tabpanel" hidden>
+        <div class="meal-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">07:30 早餐</div>
+                <h3>全麦蛋三明治</h3>
+                <ul>
+                  <li><span class="meal__item">全麦面包 2 片</span><span class="meal__dots" aria-hidden="true"></span><span>160</span></li>
+                  <li><span class="meal__item">鸡蛋 2 个</span><span class="meal__dots" aria-hidden="true"></span><span>144</span></li>
+                  <li><span class="meal__item">番茄生菜 适量</span><span class="meal__dots" aria-hidden="true"></span><span>20</span></li>
+                  <li><span class="meal__item">无糖豆浆 250 ml</span><span class="meal__dots" aria-hidden="true"></span><span>78</span></li>
+                </ul>
+                <div class="meal__total">合计<em>402 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="全麦蛋三明治示意" />
+                <span class="flip__back-label">全麦蛋三明治</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">12:30 午餐</div>
+                <h3>牛肉藜麦沙拉</h3>
+                <ul>
+                  <li><span class="meal__item">牛腱子肉 130 g</span><span class="meal__dots" aria-hidden="true"></span><span>190</span></li>
+                  <li><span class="meal__item">熟藜麦 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>180</span></li>
+                  <li><span class="meal__item">混合蔬菜 200 g</span><span class="meal__dots" aria-hidden="true"></span><span>60</span></li>
+                  <li><span class="meal__item">橄榄油醋汁 8 g</span><span class="meal__dots" aria-hidden="true"></span><span>72</span></li>
+                </ul>
+                <div class="meal__total">合计<em>502 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="牛肉藜麦沙拉示意" />
+                <span class="flip__back-label">牛肉藜麦沙拉</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">16:00 加餐</div>
+                <h3>水果酸奶杯</h3>
+                <ul>
+                  <li><span class="meal__item">无糖希腊酸奶 180 g</span><span class="meal__dots" aria-hidden="true"></span><span>107</span></li>
+                  <li><span class="meal__item">草莓 120 g</span><span class="meal__dots" aria-hidden="true"></span><span>39</span></li>
+                  <li><span class="meal__item">核桃 12 g</span><span class="meal__dots" aria-hidden="true"></span><span>78</span></li>
+                </ul>
+                <div class="meal__total">合计<em>224 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="水果酸奶杯示意" />
+                <span class="flip__back-label">水果酸奶杯</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">19:00 晚餐</div>
+                <h3>虾仁豆腐煲</h3>
+                <ul>
+                  <li><span class="meal__item">虾仁 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>149</span></li>
+                  <li><span class="meal__item">北豆腐 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>174</span></li>
+                  <li><span class="meal__item">杂菜 250 g</span><span class="meal__dots" aria-hidden="true"></span><span>75</span></li>
+                  <li><span class="meal__item">米饭 80 g</span><span class="meal__dots" aria-hidden="true"></span><span>93</span></li>
+                </ul>
+                <div class="meal__total">合计<em>491 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="虾仁豆腐煲示意" />
+                <span class="flip__back-label">虾仁豆腐煲</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="m3" role="tabpanel" hidden>
+        <div class="meal-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">07:30 早餐</div>
+                <h3>高蛋白燕麦碗</h3>
+                <ul>
+                  <li><span class="meal__item">燕麦片 60 g</span><span class="meal__dots" aria-hidden="true"></span><span>228</span></li>
+                  <li><span class="meal__item">牛奶 250 ml</span><span class="meal__dots" aria-hidden="true"></span><span>105</span></li>
+                  <li><span class="meal__item">鸡蛋 2 个</span><span class="meal__dots" aria-hidden="true"></span><span>144</span></li>
+                  <li><span class="meal__item">香蕉 1 根</span><span class="meal__dots" aria-hidden="true"></span><span>105</span></li>
+                </ul>
+                <div class="meal__total">合计<em>582 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="高蛋白燕麦碗示意" />
+                <span class="flip__back-label">高蛋白燕麦碗</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">12:30 午餐</div>
+                <h3>三文鱼饭</h3>
+                <ul>
+                  <li><span class="meal__item">三文鱼 150 g</span><span class="meal__dots" aria-hidden="true"></span><span>310</span></li>
+                  <li><span class="meal__item">糙米饭 180 g</span><span class="meal__dots" aria-hidden="true"></span><span>203</span></li>
+                  <li><span class="meal__item">芦笋西兰花 200 g</span><span class="meal__dots" aria-hidden="true"></span><span>66</span></li>
+                  <li><span class="meal__item">橄榄油 5 g</span><span class="meal__dots" aria-hidden="true"></span><span>45</span></li>
+                </ul>
+                <div class="meal__total">合计<em>624 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="三文鱼饭示意" />
+                <span class="flip__back-label">三文鱼饭</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">16:00 加餐</div>
+                <h3>训练前后补给</h3>
+                <ul>
+                  <li><span class="meal__item">无糖酸奶 200 g</span><span class="meal__dots" aria-hidden="true"></span><span>119</span></li>
+                  <li><span class="meal__item">混合坚果 20 g</span><span class="meal__dots" aria-hidden="true"></span><span>120</span></li>
+                  <li><span class="meal__item">橙子 1 个</span><span class="meal__dots" aria-hidden="true"></span><span>62</span></li>
+                </ul>
+                <div class="meal__total">合计<em>301 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="训练前后补给示意" />
+                <span class="flip__back-label">训练前后补给</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front meal meal--receipt">
+                <div class="meal__time">19:30 晚餐</div>
+                <h3>鸡腿肉土豆盘</h3>
+                <ul>
+                  <li><span class="meal__item">去皮鸡腿肉 160 g</span><span class="meal__dots" aria-hidden="true"></span><span>238</span></li>
+                  <li><span class="meal__item">蒸土豆 200 g</span><span class="meal__dots" aria-hidden="true"></span><span>154</span></li>
+                  <li><span class="meal__item">炒时蔬 250 g</span><span class="meal__dots" aria-hidden="true"></span><span>85</span></li>
+                  <li><span class="meal__item">菜籽油 5 g</span><span class="meal__dots" aria-hidden="true"></span><span>45</span></li>
+                </ul>
+                <div class="meal__total">合计<em>522 千卡</em></div>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="鸡腿肉土豆盘示意" />
+                <span class="flip__back-label">鸡腿肉土豆盘</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap page-next">
+    <a class="btn btn--primary" href="index.html#calc">去称每日目标</a>
+    <a class="btn btn--ghost" href="faq.html">常见误区</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer__mark" aria-hidden="true">轻衡</div>
+  <div class="wrap footer__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <p>本页为一般性营养科普，不构成医疗建议。热量值为估算，烹饪方式会影响实际摄入。</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="nav.js"></script>
+<script>
+  (function () {
+    const forcedTab = new URLSearchParams(location.search).get("tab");
+    let target = null;
+    try {
+      const plan = JSON.parse(localStorage.getItem("lightbalance-plan") || "null");
+      if (plan && Number.isFinite(plan.targetKcal)) target = plan.targetKcal;
+    } catch (_) {}
+
+    const tabs = document.querySelectorAll('[data-tabs="menu"] .tab');
+    if (!tabs.length) return;
+
+    let best = tabs[0];
+    if (target != null) {
+      let bestDiff = Infinity;
+      tabs.forEach((tab) => {
+        const diff = Math.abs(Number(tab.dataset.kcal) - target);
+        if (diff < bestDiff) { bestDiff = diff; best = tab; }
+      });
+      const hint = document.getElementById("menuHint");
+      if (hint) {
+        hint.innerHTML = "根据你上次称量的 <b>" + target + " 千卡</b>，已标出最接近的一档。";
+      }
+    }
+
+    tabs.forEach((tab) => {
+      const text = tab.querySelector(".tab__text");
+      const near = tab === best && target != null;
+      text.textContent = "约 " + tab.dataset.kcal + " 千卡" + (near ? " · 最接近你" : "");
+    });
+
+    if (!forcedTab && target != null) {
+      tabs.forEach((tab) => {
+        const on = tab === best;
+        tab.setAttribute("aria-selected", String(on));
+        const panel = document.getElementById(tab.dataset.panel);
+        if (panel) panel.hidden = !on;
+      });
+    }
+  })();
+</script>
+</body>
+</html>

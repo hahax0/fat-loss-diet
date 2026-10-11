@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="轻衡采购清单：多买蛋白质与碳水，搭配蔬果脂肪，少买液体热量与高油加工食品。" />
+<title>轻衡 LightBalance · 食材清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="foods" class="page-foods">
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>轻衡 LightBalance</span><span>多买蛋白质</span><span>搭配蔬果</span><span>少买液体热量</span><span>点卡片翻面看图</span>
+    <span>轻衡 LightBalance</span><span>多买蛋白质</span><span>搭配蔬果</span><span>少买液体热量</span><span>点卡片翻面看图</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-label">菜单</span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <span class="nav__highlight" id="navHighlight" aria-hidden="true"></span>
+      <a href="index.html" data-nav="calc">热量计算</a>
+      <a href="principles.html" data-nav="principles">执行原则</a>
+      <a href="foods.html" data-nav="foods">食材清单</a>
+      <a href="menu.html" data-nav="menu">一日餐单</a>
+      <a href="train.html" data-nav="train">训练计划</a>
+      <a href="faq.html" data-nav="faq">常见误区</a>
+    </nav>
+    <a class="nav__cta" href="index.html#calc">开始称量</a>
+  </div>
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <nav class="nav-drawer__links" aria-label="页面导航">
+      <a href="index.html">热量计算</a>
+      <a href="principles.html">执行原则</a>
+      <a href="foods.html">食材清单</a>
+      <a href="menu.html">一日餐单</a>
+      <a href="train.html">训练计划</a>
+      <a href="faq.html">常见误区</a>
+    </nav>
+    <a class="nav-drawer__cta" href="index.html#calc">开始称量</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero page-hero--sky">
+    <div class="wrap">
+      <div class="kicker">采购</div>
+      <h1>采购清单：照着买就不会错</h1>
+      <p>按购物篮思路分三档：多买、搭配、少买。点一下卡片翻面，看对应食材示意；再点一次翻回来。</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="wrap">
+      <div class="tabs" role="tablist" data-tabs="foods">
+        <button class="tab tab--buy" role="tab" aria-selected="true" data-panel="f1">多买 · 蛋白质</button>
+        <button class="tab tab--buy" role="tab" aria-selected="false" data-panel="f2">多买 · 碳水</button>
+        <button class="tab tab--mix" role="tab" aria-selected="false" data-panel="f3">搭配 · 蔬果</button>
+        <button class="tab tab--mix" role="tab" aria-selected="false" data-panel="f4">搭配 · 脂肪调味</button>
+        <button class="tab tab--skip" role="tab" aria-selected="false" data-panel="f5">少买为妙</button>
+      </div>
+
+      <div class="panel" id="f1" role="tabpanel">
+        <div class="food-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>禽肉与瘦肉 <small>高性价比</small></h4>
+                <ul>
+                  <li>鸡胸肉（100 g / 约 133 kcal）</li>
+                  <li>去皮鸡腿肉</li>
+                  <li>猪里脊、牛腱子</li>
+                  <li>火鸡胸肉</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="鸡胸与蔬菜" />
+                <span class="flip__back-label">禽肉与瘦肉</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>水产 <small>富含 Omega-3</small></h4>
+                <ul>
+                  <li>三文鱼（每周 2 次）</li>
+                  <li>巴沙鱼、鳕鱼</li>
+                  <li>虾仁（100 g / 约 99 kcal）</li>
+                  <li>金枪鱼罐头（水浸）</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="三文鱼料理" />
+                <span class="flip__back-label">水产</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>蛋奶豆 <small>方便随手补</small></h4>
+                <ul>
+                  <li>鸡蛋（1 个 / 约 72 kcal）</li>
+                  <li>无糖希腊酸奶</li>
+                  <li>脱脂／低脂牛奶</li>
+                  <li>北豆腐、豆干、无糖豆浆</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="鸡蛋早餐" />
+                <span class="flip__back-label">蛋奶豆</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="f2" role="tabpanel" hidden>
+        <div class="food-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>全谷物 <small>纤维充足</small></h4>
+                <ul>
+                  <li>燕麦片（40 g / 约 152 kcal）</li>
+                  <li>糙米、黑米、藜麦</li>
+                  <li>全麦面包（看配料表首位）</li>
+                  <li>荞麦面、玉米</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="燕麦与浆果" />
+                <span class="flip__back-label">全谷物</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>根茎类 <small>饱腹感强</small></h4>
+                <ul>
+                  <li>红薯（100 g / 约 86 kcal）</li>
+                  <li>紫薯、山药、芋头</li>
+                  <li>土豆（蒸煮，非油炸）</li>
+                  <li>南瓜、莲藕</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="土豆根茎类" />
+                <span class="flip__back-label">根茎类</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>豆类 <small>兼顾蛋白与碳水</small></h4>
+                <ul>
+                  <li>鹰嘴豆、红豆、绿豆</li>
+                  <li>扁豆、黑豆</li>
+                  <li>可与米同煮，直接提升纤维</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="豆类沙拉" />
+                <span class="flip__back-label">豆类</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="f3" role="tabpanel" hidden>
+        <div class="food-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>叶菜类 <small>可以随便吃</small></h4>
+                <ul>
+                  <li>菠菜、生菜、油菜</li>
+                  <li>芥兰、空心菜、韭菜</li>
+                  <li>每天目标 300–500 g</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="新鲜叶菜" />
+                <span class="flip__back-label">叶菜类</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>低糖蔬菜 <small>拌菜首选</small></h4>
+                <ul>
+                  <li>西兰花、花菜</li>
+                  <li>黄瓜、番茄、彩椒</li>
+                  <li>菌菇（鲜香又低卡）</li>
+                  <li>魔芋、海带</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="西兰花等蔬菜" />
+                <span class="flip__back-label">低糖蔬菜</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>水果 <small>每天 200–350 g</small></h4>
+                <ul>
+                  <li>蓝莓、草莓、树莓</li>
+                  <li>苹果、梨、柚子</li>
+                  <li>猕猴桃、橙子</li>
+                  <li>整果优先，别打成汁</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="新鲜草莓" />
+                <span class="flip__back-label">水果</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="f4" role="tabpanel" hidden>
+        <div class="food-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>好脂肪 <small>控量吃</small></h4>
+                <ul>
+                  <li>橄榄油、菜籽油（1 勺 / 约 120 kcal）</li>
+                  <li>原味坚果（每天一小把 ≈ 20 g）</li>
+                  <li>牛油果（半个）</li>
+                  <li>奇亚籽、亚麻籽</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="橄榄油" />
+                <span class="flip__back-label">好脂肪</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>零卡增味 <small>解决「难吃」问题</small></h4>
+                <ul>
+                  <li>黑胡椒、辣椒粉、五香粉</li>
+                  <li>大蒜、姜、葱、香菜</li>
+                  <li>柠檬汁、香醋、生抽（少量）</li>
+                  <li>无糖酸奶＋蒜末＝万能沙拉酱</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="香料调味" />
+                <span class="flip__back-label">零卡增味</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain">
+                <h4>饮品 <small>零热量为主</small></h4>
+                <ul>
+                  <li>白水（每天 1.5–2 L）</li>
+                  <li>无糖茶、黑咖啡</li>
+                  <li>气泡水</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="茶饮" />
+                <span class="flip__back-label">饮品</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="f5" role="tabpanel" hidden>
+        <div class="food-grid">
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain food--avoid">
+                <h4>液体热量 <small>最不划算</small></h4>
+                <ul>
+                  <li>奶茶、含糖咖啡（一杯常 300+ kcal）</li>
+                  <li>果汁、乳酸菌饮料</li>
+                  <li>啤酒、甜酒</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="含糖饮品" />
+                <span class="flip__back-label">液体热量</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain food--avoid">
+                <h4>高油加工 <small>吃不饱又高热</small></h4>
+                <ul>
+                  <li>炸鸡、薯条、油条</li>
+                  <li>香肠、培根、午餐肉</li>
+                  <li>酥皮点心、蛋挞</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="油炸食品" />
+                <span class="flip__back-label">高油加工</span>
+              </div>
+            </div>
+          </article>
+          <article class="flip" tabindex="0" role="button" aria-pressed="false">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front food food--plain food--avoid">
+                <h4>伪健康食品 <small>看清配料表</small></h4>
+                <ul>
+                  <li>果味麦片、能量棒</li>
+                  <li>糖渍果干混合装</li>
+                  <li>沙拉里的千岛／凯撒酱</li>
+                  <li>标着「无糖」但满是油的饼干</li>
+                </ul>
+                <span class="flip__hint">点一下看图</span>
+              </div>
+              <div class="flip__face flip__face--back" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&amp;fit=crop&amp;w=720&amp;h=560&amp;q=80" width="720" height="560" loading="lazy" decoding="async" alt="饼干点心" />
+                <span class="flip__back-label">伪健康食品</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap page-next">
+    <a class="btn btn--primary" href="menu.html">下一步：一日餐单</a>
+    <a class="btn btn--ghost" href="index.html#calc">回热量计算</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer__mark" aria-hidden="true">轻衡</div>
+  <div class="wrap footer__inner">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true"><span class="logo__beam"></span>衡</span>轻衡 LightBalance</a>
+    <p>本页为一般性营养科普，不构成医疗建议。</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
